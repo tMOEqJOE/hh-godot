@@ -23,7 +23,8 @@ func _init():
 			Enums.StKey.hitstop: 4,
 			Enums.StKey.burst_OK: false,
 			Enums.StKey.hitstun : 40,
-			Enums.StKey.attack_damage: 10,
+			Enums.StKey.min_damage: 0,
+			Enums.StKey.attack_damage: 0,
 			},
 		32 : {
 			Enums.StKey.Hit1Disable : false,
@@ -36,6 +37,7 @@ func _init():
 			Enums.StKey.launch_dir_y : SGFixed.ONE*30,
 			Enums.StKey.burst_OK: false,
 			Enums.StKey.hitstun : 80,
+			Enums.StKey.min_damage: 5,
 			Enums.StKey.attack_damage: 60,
 			},
 		33 : { 

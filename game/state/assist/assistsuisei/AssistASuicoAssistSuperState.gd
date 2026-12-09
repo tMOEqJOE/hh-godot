@@ -96,3 +96,6 @@ func reaction(state: Dictionary, interpreter: InputInterpreter, event_cause: int
 		# 	change_state.call("ASuicoLandAttackRecovery")
 	else:
 		super.reaction(state, interpreter, event_cause)
+
+func exit_state():
+	change_state.call("AssistExit")

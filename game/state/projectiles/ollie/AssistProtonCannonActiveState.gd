@@ -14,12 +14,12 @@ func _init():
 			Enums.StKey.Hit1Disable : false,
 			Enums.StKey.Hurt1Disable : false,
 			Enums.StKey.attack_damage: 1, # trust me it'll still be good
-			Enums.StKey.hit_box_colliding_frame : 3,
+			Enums.StKey.hit_box_colliding_frame : 2,
 			Enums.StKey.attack_type : Enums.AttackType.Launcher,
 			Enums.StKey.launch_dir_x : -SGFixed.ONE*50,
 			Enums.StKey.launch_dir_y : -SGFixed.ONE*10,
 			Enums.StKey.meter_build: 0,
-			Enums.StKey.hitstop: 3,
+			Enums.StKey.hitstop: 2,
 			Enums.StKey.min_damage: 1, # trust me it'll still be good
 			Enums.StKey.chip_damage:0,
 			Enums.StKey.hitstun : 50,
@@ -47,6 +47,13 @@ func physics_tick(state: Dictionary) -> void:
 	super.physics_tick(state)
 	if (state[Enums.StKey.frame] % 10 == 0):
 		SyncManager.play_sound("ProtonCannonBeam", voice, {"bus": "Sound"})
+
+
+func reaction(state: Dictionary, _interpreter: InputInterpreter, event_cause: int) -> void:
+	if (event_cause == Enums.Reaction.PointBlockHurt):
+		change_state.call("Destroy")
+	elif (event_cause == Enums.Reaction.PointAttackHurt):
+		change_state.call("Destroy")
 
 func combo_pushback(comboTime: int) -> int:
 	return 0

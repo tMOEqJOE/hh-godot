@@ -48,5 +48,11 @@ func physics_tick(state: Dictionary) -> void:
 		SyncManager.play_sound("ProtonCannonBeam", voice, {"bus": "Sound"})
 		#SyncManager.play_sound("MioVoiceReverb", voice, {"bus": "ReverbVoice"})
 
+func reaction(state: Dictionary, _interpreter: InputInterpreter, event_cause: int) -> void:
+	if (event_cause == Enums.Reaction.PointBlockHurt):
+		change_state.call("Destroy")
+	elif (event_cause == Enums.Reaction.PointAttackHurt):
+		change_state.call("Destroy")
+
 func combo_pushback(comboTime: int) -> int:
 	return 0

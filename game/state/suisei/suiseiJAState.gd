@@ -16,7 +16,7 @@ func _init():
 			Enums.StKey.Hurt2PosX : 13828096, Enums.StKey.Hurt2PosY : -16842750,
 			Enums.StKey.Hurt2ScaleX : 911373, Enums.StKey.Hurt2ScaleY : 476748,
 			},
-		3 : {
+		5 : {
 			Enums.StKey.counterOK : true,
 			Enums.StKey.Hit1Disable : true, Enums.StKey.Hit2Disable : false,
 			Enums.StKey.Hit2PosX : 13631489, Enums.StKey.Hit2PosY : -13665409,

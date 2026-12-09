@@ -58,7 +58,7 @@ func _init():
 			Enums.StKey.launch_dir_x : -SGFixed.ONE*60,
 			Enums.StKey.launch_dir_y : -SGFixed.ONE*90,
 			Enums.StKey.hitstop: 15,
-			Enums.StKey.min_damage:25,
+			Enums.StKey.min_damage:30,
 			Enums.StKey.chip_damage:15,
 			Enums.StKey.counter_hit: Enums.AttackType.WallBouncer,
 			Enums.StKey.counter_hitstun: 200,

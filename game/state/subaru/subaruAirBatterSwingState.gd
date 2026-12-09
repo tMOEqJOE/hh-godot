@@ -26,9 +26,9 @@ func _init():
 			Enums.StKey.hit_box_colliding_frame : 254,
 			Enums.StKey.Hit2PosX : 10420224, Enums.StKey.Hit2PosY : -19791876,
 			Enums.StKey.Hit2ScaleX : 1131699, Enums.StKey.Hit2ScaleY : 350437,
-			Enums.StKey.hitstun : 20,
+			Enums.StKey.hitstun : 30,
 			Enums.StKey.attack_damage: 55,
-			Enums.StKey.attack_type : Enums.AttackType.Launcher,
+			Enums.StKey.attack_type : Enums.AttackType.WallBouncer,
 			Enums.StKey.launch_dir_x : -SGFixed.ONE*60,
 			Enums.StKey.launch_dir_y : -SGFixed.ONE*30,
 			Enums.StKey.hitstop: 8,
@@ -66,7 +66,7 @@ func physics_tick(state: Dictionary) -> void:
 	super.physics_tick(state)
 	if (state[Enums.StKey.frame] == 4):
 		state[Enums.StKey.velocity_x] = SGFixed.mul(state[Enums.StKey.velocity_x], SGFixed.HALF)
-		state[Enums.StKey.velocity_y] = SGFixed.ONE*-10
+		state[Enums.StKey.velocity_y] = SGFixed.ONE*-15
 		state[Enums.StKey.accel_y] = SGFixed.ONE
 	elif (state[Enums.StKey.frame] == 15):
 		state[Enums.StKey.accel_y] = Util.GRAVITY

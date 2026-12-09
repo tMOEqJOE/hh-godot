@@ -9,14 +9,14 @@ func _init():
 		0 : {
 			Enums.StKey.Hit1Disable : true,
 			Enums.StKey.Hit2Disable : true,
-			Enums.StKey.Hurt1Disable : true, Enums.StKey.Hurt2Disable : true,
+			Enums.StKey.Hurt1Disable : false, Enums.StKey.Hurt2Disable : true,
 			},
 		10 : {
 			Enums.StKey.Hit1Disable : false,
 			Enums.StKey.Hurt1Disable : true, Enums.StKey.Hurt2Disable : true,
 			Enums.StKey.hit_box_colliding_frame : 254, 
 			Enums.StKey.Hit1PosX : 7995393, Enums.StKey.Hit1PosY : -18874368,
-			Enums.StKey.Hit1ScaleX : 716121, Enums.StKey.Hit1ScaleY : -2239832,
+			Enums.StKey.Hit1ScaleX : 716121, Enums.StKey.Hit1ScaleY : 2039832,
 			Enums.StKey.min_damage:10,
 			Enums.StKey.chip_damage:10,
 			Enums.StKey.attack_damage: 50,

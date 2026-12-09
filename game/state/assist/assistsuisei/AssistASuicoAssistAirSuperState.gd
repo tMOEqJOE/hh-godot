@@ -81,6 +81,6 @@ func physics_tick(state: Dictionary) -> void:
 func reaction(state: Dictionary, interpreter: InputInterpreter, event_cause: int) -> void:
 	if (event_cause == Enums.Reaction.GroundLand):
 		if (state[Enums.StKey.frame] > 2 and state[Enums.StKey.hitStopFrame] <= 0):
-			change_state.call("ASuicoKnockdown")
+			change_state.call("Knockdown")
 	else:
 		super.reaction(state, interpreter, event_cause)

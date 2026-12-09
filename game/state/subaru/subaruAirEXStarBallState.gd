@@ -76,7 +76,7 @@ func meter_cancel(state: Dictionary, interpreter: InputInterpreter):
 			change_state.call("AirBoostCancel")
 
 func special_cancel(state: Dictionary, interpreter: InputInterpreter):
-	if (state[Enums.StKey.frame] >= 8):
+	if (state[Enums.StKey.frame] >= 5):
 		if (interpreter.special_input_button(Enums.SpecialInput.M623, Enums.InputFlags.BDown, state[Enums.StKey.leftface])):
 			state[Enums.StKey.cancelState] = "DuckPunch"
 		elif (interpreter.special_input_button(Enums.SpecialInput.M623, Enums.InputFlags.ADown, state[Enums.StKey.leftface])):
