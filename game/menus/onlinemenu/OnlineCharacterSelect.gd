@@ -5,6 +5,7 @@ class_name RPCCharacterSelect
 @onready var message_label = $CanvasLayer/MessageLabel
 
 var peer_ready = false
+var all_peer_select_ready = 0
 var all_peer_load_ready = 0
 
 var p1_cursor_pos_row = -1
@@ -205,12 +206,15 @@ func remote_peer_assist_select(row:int, col:int, color_number:int):
 		A2Portrait.change_color_number(a2_color_number)
 		P2SelectFlash.player_call()
 
-func players_ready():
+func players_ready() -> bool:
 	var peer = multiplayer.multiplayer_peer.get_unique_id()
-	if peer == 1:
-		return peer_ready and p1_ready
+	if (is_spectating()):
+		return is_all_select_ready()
 	else:
-		return peer_ready and p2_ready
+		if peer == 1:
+			return peer_ready and p1_ready
+		else:
+			return peer_ready and p2_ready
 
 func update_p1():
 	begin_color_capture(true, P1Cursor.input_prefix, false, Callable(self, "complete_online_p1_selection"))
@@ -310,6 +314,7 @@ func complete_online_a2_selection():
 
 @rpc("any_peer") func ready_up_peer():
 	peer_ready = true
+	all_peer_select_ready += 1
 	message_label.text = "peer_ready"
 	if (players_ready()):
 		message_label.text = tr("UI_STATUS_TEAMS_SELECTED")
@@ -394,6 +399,12 @@ func display_colors():
 func is_all_load_ready() -> bool:
 	return all_peer_load_ready >= SyncManager.peers.size() + 1
 
+func is_all_select_ready() -> bool:
+	if (is_spectating()):
+		return all_peer_select_ready >= SyncManager.peers.size()
+	else:
+		return all_peer_select_ready >= SyncManager.peers.size() + 1
+
 @rpc("any_peer", "call_local")
 func go_to_next_scene():
 	message_label.text = tr("UI_STATUS_GOING_TO_MATCH")
@@ -476,6 +487,9 @@ func try_get_player_name(peer_id: int) -> String:
 	if (result.has(peer_id)):
 		return result[peer_id]
 	return ""
+
+func is_spectating() -> bool:
+	return SyncManager.spectating or Global.was_spectating
 
 func _on_TimeLimit_timeout():
 	exit()
