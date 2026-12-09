@@ -47,6 +47,9 @@ func drop_combo() -> void:
 	hide_counter()
 	change_color(Color("fcdf5b"))
 	anim.play("Resting")
+	anim.stop()
+	count_anim.play("RESET")
+	count_anim.stop()
 
 func hide_counter():
 	self.visible = false

@@ -96,6 +96,7 @@ func reset_to_game_start():
 	currentState[Enums.StKey.distance_to_opponent] = 0
 	currentState[Enums.StKey.hit_cooldown] = {}
 	reset_hitboxes()
+	$NetworkAnimationPlayer.play("Intro")
 	if (fighterState != null):
 		fighterState.update_rollback_state(currentState)
 		fighterState.rollback_state_transition(currentState.get(Enums.StKey.stateName, "Neutral"))

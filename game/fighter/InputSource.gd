@@ -36,6 +36,8 @@ func _load_state(state: Dictionary) -> void:
 
 func clear_inputs() -> void:
 	inputHistory = []
+	zeroIndex = 0
+	countdown = 60
 	for i in range(HISTORY_SIZE):
 		inputHistory.push_back(0)
 

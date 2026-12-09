@@ -22,7 +22,7 @@ var set_match_total: int = 0
 var p1_win_total: int = 0
 
 var match_disconnected: bool = false
-var peer_ready:Dictionary = {}
+var peer_ready: Dictionary = {}
 
 var fighter_game: FighterGame
 var game_mode_root: String
