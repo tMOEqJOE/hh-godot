@@ -330,9 +330,9 @@ func movement_physics_tick() -> void:
 	if (not assist_meter_build_frozen):
 		currentState[Enums.StKey.assist_meter] = currentState.get(Enums.StKey.assist_meter, 0) + SGFixed.mul(currentState.get(Enums.StKey.sync_rate, 0), 45536)
 		if (currentState[Enums.StKey.sync_rate] < Util.BASE_SYNC_RATE):
-			currentState[Enums.StKey.sync_rate] -= SGFixed.mul(currentState[Enums.StKey.sync_rate]-Util.BASE_SYNC_RATE, 350)
+			currentState[Enums.StKey.sync_rate] -= SGFixed.mul(currentState[Enums.StKey.sync_rate]-Util.BASE_SYNC_RATE, Util.RESTING_LOW_SYNC_RATE_FACTOR)
 		else:
-			currentState[Enums.StKey.sync_rate] -= SGFixed.mul(currentState[Enums.StKey.sync_rate]-Util.BASE_SYNC_RATE, 150)
+			currentState[Enums.StKey.sync_rate] -= SGFixed.mul(currentState[Enums.StKey.sync_rate]-Util.BASE_SYNC_RATE, Util.RESTING_SYNC_RATE_FACTOR)
 	if (currentState.get(Enums.StKey.assist_meter, 0) < 0):
 		currentState[Enums.StKey.assist_meter] = 0
 	elif (currentState.get(Enums.StKey.assist_meter, 0) >= Util.MAX_ASSIST_METER):
