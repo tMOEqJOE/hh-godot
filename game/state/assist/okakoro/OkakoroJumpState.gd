@@ -17,7 +17,7 @@ func _init():
 			},
 		5 : {
 			Enums.StKey.Hit1Disable : false,
-			Enums.StKey.Hurt1Disable : false, Enums.StKey.Hurt2Disable : false,
+			Enums.StKey.Hurt1Disable : true, Enums.StKey.Hurt2Disable : true,
 			Enums.StKey.Hurt1PosX : 0, Enums.StKey.Hurt1PosY : -16337728,
 			Enums.StKey.Hurt1ScaleX : 986985, Enums.StKey.Hurt1ScaleY : 1074037,
 			Enums.StKey.Hurt2PosX : -6605536, Enums.StKey.Hurt2PosY : -27993090,
@@ -37,7 +37,7 @@ func _init():
 			Enums.StKey.counter_launch_dir_x: -SGFixed.ONE*1,
 			Enums.StKey.counter_launch_dir_y: -SGFixed.ONE*65,
 			},
-		20 : { 
+		15 : { 
 			Enums.StKey.Hit1Disable : true,
 			Enums.StKey.Hurt1Disable : false, Enums.StKey.Hurt2Disable : false,
 			Enums.StKey.Hurt1PosX : 0, Enums.StKey.Hurt1PosY : -16337728,

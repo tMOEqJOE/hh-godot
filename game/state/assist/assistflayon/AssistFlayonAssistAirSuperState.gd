@@ -155,4 +155,4 @@ func physics_tick(state: Dictionary) -> void:
 		state[Enums.StKey.velocity_x] = SGFixed.ONE*35
 
 func combo_pushback(comboTime: int) -> int:
-	return Util.pushback_scaling(0, comboTime)
+	return 0

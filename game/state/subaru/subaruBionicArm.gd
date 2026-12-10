@@ -73,7 +73,7 @@ func _init():
 			Enums.StKey.counter_launch_dir_x: -SGFixed.ONE*90,
 			Enums.StKey.counter_launch_dir_y: -SGFixed.ONE*70,
 			},
-		15 : {
+		20 : {
 			Enums.StKey.counterOK : true,
 			Enums.StKey.Hit1Disable : false,
 			Enums.StKey.Hurt1Disable : false,Enums.StKey.Hurt2Disable : true,Enums.StKey.Hurt3Disable : true,

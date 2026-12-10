@@ -3,7 +3,7 @@ extends AssistAirAttackState
 class_name FubukiAirSuperState
 
 func _init():
-	endFrame = 50
+	endFrame = 70
 	anim_data = {
 		0 : {
 			Enums.StKey.Hit1Disable : true,
@@ -30,7 +30,7 @@ func _init():
 			Enums.StKey.Hurt1Disable : false, Enums.StKey.Hurt2Disable : true,
 			Enums.StKey.hit_box_colliding_frame : 254, 
 			Enums.StKey.Hit1PosX : 27656194, Enums.StKey.Hit1PosY : -8650752,
-			Enums.StKey.Hit1ScaleX : 3994068, Enums.StKey.Hit1ScaleY : 320144,
+			Enums.StKey.Hit1ScaleX : 3494068, Enums.StKey.Hit1ScaleY : 320144,
 			Enums.StKey.min_damage:10,
 			Enums.StKey.chip_damage:10,
 			Enums.StKey.attack_damage: 50,
@@ -73,7 +73,7 @@ func _init():
 			Enums.StKey.Hit1Disable : false,
 			Enums.StKey.Hurt1Disable : false, Enums.StKey.Hurt2Disable : true,
 			Enums.StKey.hit_box_colliding_frame : 254, 
-			Enums.StKey.Hit1PosX : 15663104, Enums.StKey.Hit1PosY : -12124159,
+			Enums.StKey.Hit1PosX : 15663104, Enums.StKey.Hit1PosY : -12324159,
 			Enums.StKey.Hit1ScaleX : 2361402, Enums.StKey.Hit1ScaleY : 846952,
 			Enums.StKey.min_damage:15,
 			Enums.StKey.chip_damage:10,
@@ -82,12 +82,12 @@ func _init():
 			Enums.StKey.hitstop: 10,
 			Enums.StKey.burst_OK: false,
 			Enums.StKey.meter_build: 0,
-			Enums.StKey.attack_type : Enums.AttackType.WallBouncer,
+			Enums.StKey.attack_type : Enums.AttackType.Launcher,
 			Enums.StKey.launch_dir_x : -SGFixed.ONE*50,
 			Enums.StKey.launch_dir_y : -SGFixed.ONE*50,
-			Enums.StKey.counter_hit: Enums.AttackType.WallBouncer,
+			Enums.StKey.counter_hit: Enums.AttackType.Launcher,
 			Enums.StKey.counter_hitstun: 60,
-			Enums.StKey.counter_launch_dir_x: -SGFixed.ONE*60,
+			Enums.StKey.counter_launch_dir_x: SGFixed.ONE*10,
 			Enums.StKey.counter_launch_dir_y: -SGFixed.ONE*50,
 			},
 		43 : { 
