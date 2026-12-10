@@ -4094,7 +4094,7 @@ material = ExtResource("5")
 position = Vector2(-15, -259)
 scale = Vector2(1.428, 1.428)
 texture = ExtResource("176")
-offset = Vector2(0, -50)
+offset = Vector2(0, -30)
 
 [node name="Shadow" parent="." instance=ExtResource("4_sc1r3")]
 position = Vector2(0, 6)
@@ -4138,11 +4138,11 @@ scale = Vector2(19.310547, 5.5776367)
 
 [node name="Hitbox1" parent="." instance=ExtResource("7")]
 fixed_position_x = 7840448
-fixed_position_y = -25000000
+fixed_position_y = -23000000
 fixed_scale_x = 783310
-fixed_scale_y = 1583310
-position = Vector2(119.63574, -381.46973)
-scale = Vector2(11.952362, 24.159393)
+fixed_scale_y = 1883310
+position = Vector2(119.63574, -350.95215)
+scale = Vector2(11.952362, 28.73703)
 
 [node name="Hitbox2" parent="." instance=ExtResource("7")]
 position = Vector2(-29, -21)

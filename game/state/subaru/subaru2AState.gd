@@ -3,7 +3,7 @@ extends SubaruCrouchAttackState
 class_name Subaru2AState
 
 func _init():
-	endFrame = 15
+	endFrame = 17
 	
 	anim_data = {
 		0 : {

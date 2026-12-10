@@ -22,7 +22,7 @@ func _init():
 			Enums.StKey.Hit1Disable : false, 
 			Enums.StKey.hit_box_colliding_frame : 254,
 			Enums.StKey.Hit1PosX : 3014656, Enums.StKey.Hit1PosY : -40108028,
-			Enums.StKey.Hit1ScaleX : 1582990, Enums.StKey.Hit1ScaleY : -5404026,
+			Enums.StKey.Hit1ScaleX : 1282990, Enums.StKey.Hit1ScaleY : 5404026,
 			Enums.StKey.launch_dir_x : -SGFixed.ONE*30,
 			Enums.StKey.launch_dir_y : -SGFixed.ONE*80,
 			Enums.StKey.attack_type : Enums.AttackType.Launcher,

@@ -9,7 +9,7 @@ func _init():
 		0 : {
 			Enums.StKey.Hit1Disable : true,
 			Enums.StKey.Hit2Disable : true,
-			Enums.StKey.Hurt1Disable : true,Enums.StKey.Hurt2Disable : true,
+			Enums.StKey.Hurt1Disable : false,Enums.StKey.Hurt2Disable : true,
 			Enums.StKey.Summon : "meterDump",
 			},
 		1 : {
@@ -26,7 +26,7 @@ func _init():
 		},
 		2 : {
 			Enums.StKey.Hit1Disable : false,
-			Enums.StKey.Hurt1Disable : true,Enums.StKey.Hurt2Disable : true,
+			Enums.StKey.Hurt1Disable : false,Enums.StKey.Hurt2Disable : true,
 			Enums.StKey.hit_box_colliding_frame : 254,
 			Enums.StKey.burst_OK: false,
 			Enums.StKey.Hit1PosX : 9240576, Enums.StKey.Hit1PosY : -17595266,
@@ -47,7 +47,7 @@ func _init():
 			},
 		10 : {
 			Enums.StKey.Hit1Disable : false,
-			Enums.StKey.Hurt1Disable : true,Enums.StKey.Hurt2Disable : true,
+			Enums.StKey.Hurt1Disable : false,Enums.StKey.Hurt2Disable : true,
 			Enums.StKey.hit_box_colliding_frame : 100,
 			Enums.StKey.burst_OK: false,
 			Enums.StKey.Hit1PosX : 9240576, Enums.StKey.Hit1PosY : -19595266,

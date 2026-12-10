@@ -20,8 +20,8 @@ func _init():
 			Enums.StKey.Hit1Disable : false,
 			Enums.StKey.Hurt1Disable : true,Enums.StKey.Hurt2Disable : true,Enums.StKey.Hurt3Disable : true,
 			Enums.StKey.hit_box_colliding_frame : 254,
-			Enums.StKey.Hit1PosX : 10354687, Enums.StKey.Hit1PosY : -16121856,
-			Enums.StKey.Hit1ScaleX : 779896, Enums.StKey.Hit1ScaleY : 2113845,
+			Enums.StKey.Hit1PosX : 10354687, Enums.StKey.Hit1PosY : -23000000,
+			Enums.StKey.Hit1ScaleX : 779896, Enums.StKey.Hit1ScaleY : 1883310,
 			Enums.StKey.attack_type : Enums.AttackType.Launcher,
 			Enums.StKey.launch_dir_x : -SGFixed.ONE*20,
 			Enums.StKey.launch_dir_y : -SGFixed.ONE*80,
@@ -69,7 +69,7 @@ func physics_tick(state: Dictionary) -> void:
 	super.physics_tick(state)
 	if (state[Enums.StKey.frame] == 9):
 		state[Enums.StKey.velocity_y] = -SGFixed.ONE * 70
-		state[Enums.StKey.velocity_x] = Util.fixed_max(SGFixed.ONE * 10, state[Enums.StKey.velocity_x])
+		state[Enums.StKey.velocity_x] = Util.fixed_max(SGFixed.ONE * 2, state[Enums.StKey.velocity_x])
 	elif (state[Enums.StKey.frame] == 5):
 		SyncManager.play_sound("SubaruVoice", DPSound, {"bus": "Voice"})
 
