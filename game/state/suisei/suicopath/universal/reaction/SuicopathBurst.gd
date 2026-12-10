@@ -84,7 +84,7 @@ func physics_tick(state: Dictionary) -> void:
 		state[Enums.StKey.accel_y] = Util.GRAVITY
 		state[Enums.StKey.super_meter] -= state[Enums.StKey.burst_cost]*Util.LEVEL_ONE_SUPER
 		state[Enums.StKey.assist_meter] -= Util.ASSIST_STOCK
-		state[Enums.StKey.sync_rate] = SGFixed.mul(state[Enums.StKey.sync_rate], 55536)
+		state[Enums.StKey.sync_rate] = SGFixed.mul(state[Enums.StKey.sync_rate], Util.ASSIST_CALL_SYNC_RATE_PENALTY_MULTIPLIER)
 		state[Enums.StKey.burst_cost] += 1
 	elif (state[Enums.StKey.frame] == 16):
 		state[Enums.StKey.velocity_y] = 0

@@ -41,7 +41,8 @@ func physics_tick(state: Dictionary) -> void:
 func battery_meter(state: Dictionary) -> void:
 	state[Enums.StKey.super_meter] += SGFixed.ONE*1500
 	state[Enums.StKey.assist_meter] -= Util.ASSIST_STOCK
-	state[Enums.StKey.sync_rate] = SGFixed.mul(state[Enums.StKey.sync_rate], 35536)
+	state[Enums.StKey.sync_rate] -= Util.ASSIST_CALL_SYNC_RATE_PENALTY_LINEAR
+	state[Enums.StKey.sync_rate] = SGFixed.mul(state[Enums.StKey.sync_rate], Util.ASSIST_CALL_SYNC_RATE_PENALTY_MULTIPLIER)
 
 func special_cancel(state: Dictionary, interpreter: InputInterpreter):
 	if (state[Enums.StKey.hitStopFrame] >= 0):
