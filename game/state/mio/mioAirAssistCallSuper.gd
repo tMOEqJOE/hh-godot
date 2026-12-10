@@ -28,4 +28,4 @@ func _init():
 
 func battery_meter(state: Dictionary) -> void:
 	state[Enums.StKey.assist_meter] -= Util.ASSIST_STOCK*2
-	state[Enums.StKey.sync_rate] = SGFixed.mul(state[Enums.StKey.sync_rate], 5536)
+	state[Enums.StKey.sync_rate] = SGFixed.mul(state[Enums.StKey.sync_rate], Util.ASSIST_SUPER_SYNC_RATE_PENALTY_MULTIPLIER)

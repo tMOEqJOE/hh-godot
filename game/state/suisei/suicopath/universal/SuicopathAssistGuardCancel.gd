@@ -46,7 +46,7 @@ func physics_tick(state: Dictionary) -> void:
 	if (state[Enums.StKey.frame] == 2):
 		state[Enums.StKey.assist_meter] -= (Util.ASSIST_STOCK*2)
 		state[Enums.StKey.super_meter] -= Util.LEVEL_ONE_SUPER
-		state[Enums.StKey.sync_rate] = SGFixed.mul(state[Enums.StKey.sync_rate], 5536)
+		state[Enums.StKey.sync_rate] = SGFixed.mul(state[Enums.StKey.sync_rate], Util.ASSIST_SUPER_SYNC_RATE_PENALTY_MULTIPLIER)
 		SyncManager.play_sound("Call", CallSound, {"bus": "Voice"})
 	super.physics_tick(state)
 
