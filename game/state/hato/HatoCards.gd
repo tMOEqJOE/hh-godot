@@ -85,3 +85,10 @@ func physics_tick(state: Dictionary) -> void:
 	if (state[Enums.StKey.frame] == 3):
 		SyncManager.play_sound("HatoVoice", voice, {"bus": "Voice"})
 		SyncManager.play_sound("HatoVoiceReverb", voice, {"bus": "ReverbVoice"})
+
+func has_property(state: Dictionary,property: int) -> bool:
+	match property:
+		Enums.StateProperty.ForceStayOnField:
+			return true
+		_:
+			return false

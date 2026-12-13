@@ -91,37 +91,39 @@ func summonHelper(entity: String, uninterrupted:bool=true) -> void:
 
 func summon(x : int, y : int, left_face : bool) -> void:
 #	currentState[Enums.StKey.leftface] = left_face
-	update_left_face(left_face)
-	if (left_face):
-		fixed_position.x = x + SGFixed.ONE * 150
-	else:
-		fixed_position.x = x - SGFixed.ONE * 150
-	fixed_position.y = y - SGFixed.ONE * 2
-	sync_to_physics_engine()
-	var g_position = get_global_fixed_position()
-	SyncManager.spawn("TagVFX", get_parent(), Global.TagVFX,
-	{
-		position_x = g_position.x,
-		position_y = g_position.y,
-		leftface = currentState[Enums.StKey.leftface],
-	})
-	fighterState.change_state("Stand")
+	if (not has_property(Enums.StateProperty.ForceStayOnField)):
+		update_left_face(left_face)
+		if (left_face):
+			fixed_position.x = x + SGFixed.ONE * 150
+		else:
+			fixed_position.x = x - SGFixed.ONE * 150
+		fixed_position.y = y - SGFixed.ONE * 2
+		sync_to_physics_engine()
+		var g_position = get_global_fixed_position()
+		SyncManager.spawn("TagVFX", get_parent(), Global.TagVFX,
+		{
+			position_x = g_position.x,
+			position_y = g_position.y,
+			leftface = currentState[Enums.StKey.leftface],
+		})
+		fighterState.change_state("Stand")
 
 func getFirstFrameCollide() -> Dictionary:
 	return getFirstFrameCollideHelper(["Hitbox1"])
 
 func unsummon() -> void:
-	var g_position = get_global_fixed_position()
-	SyncManager.spawn("TagVFX", get_parent(), Global.TagVFX,
-	{
-		position_x = g_position.x,
-		position_y = g_position.y,
-		leftface = currentState[Enums.StKey.leftface],
-	})
-	fixed_position.x = 0
-	fixed_position.y = -SGFixed.ONE * 30000
-	sync_to_physics_engine()
-	fighterState.change_state("Dormant")
+	if (not has_property(Enums.StateProperty.ForceStayOnField)):
+		var g_position = get_global_fixed_position()
+		SyncManager.spawn("TagVFX", get_parent(), Global.TagVFX,
+		{
+			position_x = g_position.x,
+			position_y = g_position.y,
+			leftface = currentState[Enums.StKey.leftface],
+		})
+		fixed_position.x = 0
+		fixed_position.y = -SGFixed.ONE * 30000
+		sync_to_physics_engine()
+		fighterState.change_state("Dormant")
 
 func meter_build() -> void:
 	pass

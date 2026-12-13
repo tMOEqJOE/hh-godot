@@ -245,6 +245,7 @@ enum StateProperty {
 	HighParry,
 	RedParry,
 	DormantAssist,
+	ForceStayOnField,
 	DrainAssistMeter,
 	ExtraChip,
 	OTG,
