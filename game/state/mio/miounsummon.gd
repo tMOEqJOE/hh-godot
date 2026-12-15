@@ -39,7 +39,6 @@ func enter(state: Dictionary) -> void:
 func physics_tick(state: Dictionary) -> void:
 	super.physics_tick(state)
 	if (state[Enums.StKey.frame] == 4):
-		state[Enums.StKey.hitStopFrame] = 0
 		anim.play("Summon")
 	elif (state[Enums.StKey.frame] == 1):
 		state[Enums.StKey.hitStopFrame] = 0

@@ -35,6 +35,7 @@ func enter(state: Dictionary) -> void:
 	super.enter(state)
 #	state[Enums.StKey.super_meter] += SGFixed.ONE*200
 	state[Enums.StKey.accel_y] = 35536
+	state[Enums.StKey.drag_x] = Util.SLIPPERY_FRICTION
 	state[Enums.StKey.velocity_y] = -SGFixed.ONE*10
 	anim.play("Charge")
 
