@@ -31,6 +31,7 @@ SyncReplay="*res://addons/godot-rollback-netcode/SyncReplay.gd"
 
 [debug]
 
+file_logging/enable_file_logging=true
 gdscript/warnings/unassigned_variable=0
 gdscript/warnings/unassigned_variable_op_assign=0
 gdscript/warnings/unused_variable=0

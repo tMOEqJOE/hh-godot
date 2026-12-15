@@ -18,8 +18,8 @@ func _init():
 		5 : {
 			Enums.StKey.Hit1Disable : false,
 			Enums.StKey.hit_box_colliding_frame : 254, 
-			Enums.StKey.Hit1PosX : 12189697, Enums.StKey.Hit1PosY : -4390912,
-			Enums.StKey.Hit1ScaleX : 2039114, Enums.StKey.Hit1ScaleY : 957228,
+			Enums.StKey.Hit1PosX : 12189697, Enums.StKey.Hit1PosY : -4490912,
+			Enums.StKey.Hit1ScaleX : 2039114, Enums.StKey.Hit1ScaleY : 657228,
 			Enums.StKey.attack_type : Enums.AttackType.Launcher,
 			Enums.StKey.launch_dir_x : -SGFixed.ONE*30,
 			Enums.StKey.launch_dir_y : -SGFixed.ONE*35,
@@ -59,6 +59,6 @@ func physics_tick(state: Dictionary) -> void:
 			SyncManager.play_sound("HatoVoiceReverb", voice, {"bus": "ReverbVoice"})
 	elif (state[Enums.StKey.frame] == 5):
 		state[Enums.StKey.velocity_x] = MAX_SPEED_X
-	elif (state[Enums.StKey.frame] == 8):
+	elif (state[Enums.StKey.frame] == 10):
 		state[Enums.StKey.velocity_x] = 0
 	

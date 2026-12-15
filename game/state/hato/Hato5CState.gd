@@ -45,7 +45,9 @@ func physics_tick(state: Dictionary) -> void:
 	super.physics_tick(state)
 	if (state[Enums.StKey.frame] == 4):
 		state[Enums.StKey.velocity_x] += SGFixed.ONE*30
-		state[Enums.StKey.drag_x] = Util.SLIPPERY_FRICTION
+		state[Enums.StKey.drag_x] = 0
 	elif (state[Enums.StKey.frame] == 3):
 		SyncManager.play_sound("HatoVoice", voice, {"bus": "Voice"})
 		SyncManager.play_sound("HatoVoiceReverb", voice, {"bus": "ReverbVoice"})
+	elif (state[Enums.StKey.frame] == 8):
+		state[Enums.StKey.drag_x] = Util.SLIPPERY_FRICTION

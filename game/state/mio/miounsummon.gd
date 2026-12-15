@@ -34,12 +34,23 @@ func _init():
 func enter(state: Dictionary) -> void:
 	super.enter(state)
 #	state[Enums.StKey.super_meter] += SGFixed.ONE*200
-	anim.play("Summon")
+	anim.play("Charge")
 
 func physics_tick(state: Dictionary) -> void:
 	super.physics_tick(state)
 	if (state[Enums.StKey.frame] == 4):
 		state[Enums.StKey.hitStopFrame] = 0
+		anim.play("Summon")
+	elif (state[Enums.StKey.frame] == 1):
+		state[Enums.StKey.hitStopFrame] = 0
+
+func handle_input(state: Dictionary, interpreter: InputInterpreter) -> void:
+	super.handle_input(state, interpreter)
+	if (state[Enums.StKey.frame] == 3):
+		if (interpreter.is_button_down(Enums.InputFlags.AHold)
+				or interpreter.is_button_down(Enums.InputFlags.BHold)
+				or interpreter.is_button_down(Enums.InputFlags.CHold)):
+			state[Enums.StKey.frame] = 2
 
 func jump_cancel(state: Dictionary, interpreter: InputInterpreter):
 	pass

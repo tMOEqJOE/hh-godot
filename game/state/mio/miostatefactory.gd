@@ -85,6 +85,10 @@ func _init():
 		"Charge": MioChargeState,
 		"Summon": MioSummonState,
 		"Unsummon": MioUnsummonState,
+		"AirChargeStart": MioAirChargeStartState,
+		"AirCharge": MioAirChargeState,
+		"AirSummon": MioAirSummonState,
+		"AirUnsummon": MioAirUnsummonState,
 		"MioAirCards": preload("res://game/state/mio/mioaircards.gd"),
 		
 		"LandingRecovery": preload("res://game/state/mio/mioLandingRecovery.gd"),
@@ -231,6 +235,18 @@ func common_jump_transitions_default(state: Dictionary, interpreter: InputInterp
 		return "MioAirCards"
 	elif (interpreter.special_input_button(Enums.SpecialInput.M623, Enums.InputFlags.ADown, state[Enums.StKey.leftface])):
 		return "MioAirCards"
+	elif (interpreter.special_input_button(Enums.SpecialInput.M236, Enums.InputFlags.CDown, state[Enums.StKey.leftface])):
+		return "AirChargeStart"
+	elif (interpreter.special_input_button(Enums.SpecialInput.M236, Enums.InputFlags.BDown, state[Enums.StKey.leftface])):
+		return "AirChargeStart"
+	elif (interpreter.special_input_button(Enums.SpecialInput.M236, Enums.InputFlags.ADown, state[Enums.StKey.leftface])):
+		return "AirChargeStart"
+	elif (interpreter.special_input_button(Enums.SpecialInput.M214, Enums.InputFlags.CDown, state[Enums.StKey.leftface])):
+		return "AirUnsummon"
+	elif (interpreter.special_input_button(Enums.SpecialInput.M214, Enums.InputFlags.BDown, state[Enums.StKey.leftface])):
+		return "AirUnsummon"
+	elif (interpreter.special_input_button(Enums.SpecialInput.M214, Enums.InputFlags.ADown, state[Enums.StKey.leftface])):
+		return "AirUnsummon"
 	elif ((interpreter.is_holding_a_direction(Enums.Numpad.N1, state[Enums.StKey.leftface]) or
 				interpreter.is_holding_a_direction(Enums.Numpad.N2, state[Enums.StKey.leftface]) or
 				interpreter.is_holding_a_direction(Enums.Numpad.N3, state[Enums.StKey.leftface])) and 
